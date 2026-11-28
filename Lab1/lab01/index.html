@@ -764,7 +764,35 @@
   <span class="md-ellipsis">
     
   
-    Pre-Lab Report
+    Pre-Lab (Session 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Lab3/PreLab3_Session2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-Lab (Session 2 - Stereo & RDS)
   
 
     
@@ -1042,12 +1070,12 @@
 </tbody>
 </table>
 <figure class="two setup">
-<img src="images/2.6.jpg.jpg" alt="945 MHz, 2.6 MS/s live waterfall">
-<img src="images/20.jpg.jpg" alt="945 MHz, 20 MS/s live waterfall">
-<img src="images/gain_kari.jpg.jpg" alt="Saved receiver I and Q amplitude trace">
+<img alt="945 MHz, 2.6 MS/s live waterfall" src="../images/2.6.jpg.jpg" />
+<img alt="945 MHz, 20 MS/s live waterfall" src="../images/20.jpg.jpg" />
+<img alt="Saved receiver I and Q amplitude trace" src="../images/gain_kari.jpg.jpg" />
+
 <figcaption><b>Figure 1.</b> Initial live views at 2.6 and 20 MS/s, then the saved time trace. At 945 MHz, the nominal displayed intervals are 943.7–946.3 MHz and 935–955 MHz. The time trace shows I and Q amplitudes within ±0.5 in that snapshot.</figcaption>
 </figure>
-
 <p><strong>Q1. Reliable span and sweep step.</strong> The lab labels a complex FFT bin as RF = RX LO + baseband frequency. At an FFT size of 1,024 the bin widths are 2.54 and 19.53 kHz at 2.6 and 20 MS/s. Receiver filters and noise shaping affect the edges, while residual DC can affect the center. In quiet capture F, 5%-of-rate bins yield a median central floor of −126.5 dBFS/Hz. The outer bins are near −119.2 dBFS/Hz, 7.3 dB higher. The contiguous region within 3 dB of the central floor spans −0.40 to +0.40 times the sample rate. This gives a noise-flatness estimate of <strong>80%</strong> and supports 16 MHz steps at 20 MS/s. The full FFT displays overlap by 4 MHz. The retained 16 MHz spans meet at their boundaries. This test characterizes noise flatness on capture F at 2.6 MS/s. A swept reference tone would quantify gain flatness across each rate.</p>
 <p><strong>Recording check.</strong> The initial file contains 8,454,144 samples (67,633,152 bytes), or 3.252 s at 2.6 MS/s. The remaining seven files each contain 10,000,000 samples (80,000,000 bytes). Each satisfies size = 8 × sample count. The draft's “about two seconds” was a procedure target with no matching saved capture. See the <a href="../log/">logbook</a> for the file inventory.</p>
 <div class="page-break"></div>
@@ -1055,15 +1083,15 @@
 <h2 id="2-cabled-loopback-and-lo-shift">2. Cabled loopback and LO shift</h2>
 <p>The TX branch generates a complex tone of amplitude 0.5 at 2.6 MS/s and upconverts it around 434.000 MHz. The RX LO is 434 MHz plus <code>lo_shift</code>. The flowgraph starts at 60 dB TX attenuation and 10 dB RX gain, with attenuation limited to 40–89 dB. Based on the manual's +7 dBm TX maximum, the conservative input budgets before cable loss are −53 dBm at 60 dB and −33 dBm at 40 dB, both below the lab's −10 dBm ceiling. The experiment calls for a cable-only TX path and stopping the graph before changing the cable. <a href="../lab_01_spectrum_final_v2.pdf">Lab manual, pp. 2 and 8–12</a></p>
 <figure class="two loop">
-<img src="images/fc+ftx.png" alt="Positive 250 kHz tone on the right side of the waterfall">
-<img src="images/-250.png" alt="Negative 250 kHz tone on the left side of the waterfall">
-<img src="images/0.png" alt="Spectrum with 0 kHz RX LO shift">
-<img src="images/100k.png" alt="Spectrum with 100 kHz RX LO shift">
-<img src="images/200k.png" alt="Spectrum with 200 kHz RX LO shift">
-<img src="images/-200k.png" alt="Spectrum with negative 200 kHz RX LO shift">
+<img alt="Positive 250 kHz tone on the right side of the waterfall" src="../images/fc%2Bftx.png" />
+<img alt="Negative 250 kHz tone on the left side of the waterfall" src="../images/-250.png" />
+<img alt="Spectrum with 0 kHz RX LO shift" src="../images/0.png" />
+<img alt="Spectrum with 100 kHz RX LO shift" src="../images/100k.png" />
+<img alt="Spectrum with 200 kHz RX LO shift" src="../images/200k.png" />
+<img alt="Spectrum with negative 200 kHz RX LO shift" src="../images/-200k.png" />
+
 <figcaption><b>Figure 2.</b> Original loopback displays. Upper row shows the ±250 kHz sign test. The next two rows show shifts of 0, +100, +200 and −200 kHz from left to right. The saved negative shift differs from the assigned −100 kHz.</figcaption>
 </figure>
-
 <p><strong>Q3. Signed frequencies in I/Q.</strong> I and Q are sampled in quadrature. The positive and negative complex tones rotate in opposite directions and appear at 434.250 MHz on the right and 433.750 MHz on the left. Sampling I alone produces the same cosine for either sign, with symmetric FFT peaks at ±250 kHz. The zero-shift positive tone is about −55 dBFS on the display.</p>
 <p><strong>Q4. Peak labels and slopes.</strong> Display labels below were read against the tick marks. Values are approximate, particularly for weak peaks near the noise floor. The 433.996 MHz annotation in the +100 kHz image is a cursor readout. The main line itself aligns with 434.250 MHz.</p>
 <table>
@@ -1135,16 +1163,16 @@
 </tbody>
 </table>
 <figure class="two sweeps">
-<img src="images/943_part3_bondG.png" alt="943 MHz 20 MS/s downlink sweep screenshot">
-<img src="images/959_part3_bondG.png" alt="959 MHz 20 MS/s downlink sweep screenshot">
+<img alt="943 MHz 20 MS/s downlink sweep screenshot" src="../images/943_part3_bondG.png" />
+<img alt="959 MHz 20 MS/s downlink sweep screenshot" src="../images/959_part3_bondG.png" />
+
 <figcaption><b>Figure 3.</b> Live GSM900 downlink sweep at 943 MHz (left) and 959 MHz (right). The 943 MHz waterfall shows two persistent wide blocks. The 959 MHz view overlaps part of the second block. The waterfall's displayed time scale is approximate at 20 MS/s.</figcaption>
 </figure>
-
 <figure class="keyfob-live">
-<img src="images/3_b_1.png" alt="Live key-fob spectrum with signal held by Max Hold and absent from the live trace">
+<img alt="Live key-fob spectrum with signal held by Max Hold and absent from the live trace" src="../images/3_b_1.png" />
+
 <figcaption><b>Figure 4.</b> Band B Max Hold preserves the key-fob peak near 433.94 MHz at roughly −81 dBFS while the live trace is near the floor. The saved screen is a frequency-sink view. The raw-data waterfall is Figure 6.</figcaption>
 </figure>
-
 <p><strong>Downlink.</strong> GSM900 uses a 200 kHz carrier raster and nominal 200 kHz channels. The persistent near-952.8 MHz signal is consistent with ARFCN 89 and has repeated frequency-correction tones. A weaker series of frequency-correction tones is consistent with ARFCN 86 at 952.2 MHz. Low power and intermittent activity characterize ARFCNs 85 and 87 in the focused capture, with possible traffic activity. The saved 958.99 MHz raw spectrum provides insufficient evidence for the original draft's claimed 959.804 MHz traffic carrier. <a href="https://www.etsi.org/deliver/etsi_ts/145000_145099/145005/08.06.00_60/ts_145005v080600p.pdf">3GPP TS 45.005, §2</a></p>
 <p><strong>Uplink.</strong> The 907.99 MHz file contains bursts on a 200 kHz raster around 907.4, 907.8 and 908.2 MHz. The last has a 99% midpoint of 908.2014 MHz. Adding the nominal 45 MHz duplex spacing gives 953.2014 MHz, consistent with ARFCN 91 (953.200 MHz nominal downlink). This identifies a frequency pair. A time-aligned call log would be needed to tie bursts to the test handset. The file encodes 30 dB requested gain. The prescribed ≥5 m separation and 0 dB initial gain are unverified.</p>
 <p><strong>Q6. Continuous and transient behavior.</strong> Band C showed the most persistent occupancy. Band B packets and the sampled C-2 carriers appeared intermittently. Max Hold retained the highest level per bin across the observed FFT frames, so a packet remained visible after the live spectrum returned to its baseline. Max Hold still depends on which frames reach the display.</p>
@@ -1223,20 +1251,20 @@ E <code>Team_01_lab01_951990000_2600000_30.0_20261108T144152.cf32</code><br>
 H <code>Team_01_lab01_907990000_2600000_30.0_20261108T145620.cf32</code></p>
 <p>Each x-dB width is fU − fL, with center (fL + fU)/2. We used x = 20 dB when the peak exceeded its local Max Hold floor by at least 26 dB and x = 6 dB otherwise. In row order, the measured separations were 50.9, 23.8, 21.8, 26.6 and 15.5 dB. Bin power was normalized to a unit-amplitude complex tone for dBFS. These FFT peaks depend on the window and detection interval. The live Band B trace was captured under different settings and timing, so it is listed as display evidence only.</p>
 <figure class="wide">
-<img src="images/lab01_welch_psds.png" alt="Five raw-data Welch PSDs, corresponding Max Hold spectra, and shaded 99 percent occupied bandwidths">
+<img alt="Five raw-data Welch PSDs, corresponding Max Hold spectra, and shaded 99 percent occupied bandwidths" src="../images/lab01_welch_psds.png" />
+
 <figcaption><b>Figure 5.</b> Welch PSD and Max Hold by channel. For the overlay, Max Hold bin power is divided by the window's equivalent noise bandwidth. The shaded region encloses 99% of the estimated in-channel signal power. This calculation uses sample counts and frequency labels from the raw files.</figcaption>
 </figure>
-
 <p>For 99% occupied bandwidth, subtract the off-burst PSD or the local continuous-carrier floor in linear power. Clip negative residuals to zero and integrate within the chosen channel (90 kHz for the key fob, 200 kHz for GSM). The edges are at 0.5% and 99.5% cumulative power. Interpolating across the ±4 kHz RX DC region removes the narrow center artifact in #85. The key fob lies 25 kHz outside the nominal central 80% of the 435 MHz capture, with 230 kHz clearance to the FFT edge. Its frequency and timing are clear, and its level is sensitive to front-end response.</p>
 <div class="page-break"></div>
 
 <h2 id="5-burst-timing-and-frequency-reference-error">5. Burst timing and frequency-reference error</h2>
 <h3 id="band-b-waterfall-and-probability-of-intercept-q7">Band B waterfall and probability of intercept (Q7)</h3>
 <figure class="burst">
-<img src="images/lab01_keyfob_timing.png" alt="Continuous raw sample waterfall with key fob packets and detail of packet timing">
+<img alt="Continuous raw sample waterfall with key fob packets and detail of packet timing" src="../images/lab01_keyfob_timing.png" />
+
 <figcaption><b>Figure 6.</b> Sample-indexed waterfall from the entire 3.846 s Band B file. Adjacent rows are pooled for display; detection uses each original frame. The detail plot shows repeated in-band power and threshold crossings.</figcaption>
 </figure>
-
 <p>Consecutive 4,096-sample frames at 2.6 MS/s give 1.575 ms time bins. The final partial frame is included in the waterfall. Summed power over 433.935 MHz ±25 kHz was compared with −60.6 dBFS, 13 dB above the first 0.3 s median. Keeping complete runs of at least 12 ms yields <strong>102 packets</strong>, starting at 0.356 s. The median duration is <strong>26.78 ms</strong> (5th–95th percentile 26.78–28.36 ms) and the median start-to-start interval is <strong>34.66 ms</strong> (33.08–34.66 ms). Durations and intervals have about one frame of edge quantization. The repetitive structure continues through the end of the capture. Multiple packets can arise from one press, so the packet count cannot recover the number of button presses.</p>
 <p>The original draft estimates one live sighting for every three presses, with no event log or pre-lab prediction preserved. The flowgraph refreshes every 100 ms and uses 0.394 ms FFT frames at 2.6 MS/s. For a single randomly phased packet, a frame-overlap model gives POI ≈ (26.78 + 0.394)/100 = <strong>27.2%</strong>. The draft's rough 33% is about 6 percentage points higher. The model concerns one packet, while the observation concerns presses that may send trains. Repeated packets, transport continuity and display threshold affect the comparison. The live display has insufficient cadence to measure the 34.7 ms repetition directly.</p>
 <h3 id="gsm-carrier-centers-q2">GSM carrier centers (Q2)</h3>
@@ -1348,10 +1376,10 @@ H <code>Team_01_lab01_907990000_2600000_30.0_20261108T145620.cf32</code></p>
 
 <h2 id="7-verification-and-follow-up">7. Verification and follow-up</h2>
 <figure class="wide">
-<img src="images/lab01_raw_survey.png" alt="Raw I/Q survey PSDs at 914, 943.49, 958.99 and 967.99 MHz">
+<img alt="Raw I/Q survey PSDs at 914, 943.49, 958.99 and 967.99 MHz" src="../images/lab01_raw_survey.png" />
+
 <figcaption><b>Figure 7.</b> Raw survey PSDs with the central 80% shaded. The 20 MS/s uplink recording supports frequency-domain survey measurements. Timing analysis uses 2.6 MS/s recordings. The wide downlink detail fills much of its recording, while the 967.99 MHz capture provides a quiet-span check.</figcaption>
 </figure>
-
 <table>
 <thead>
 <tr>
