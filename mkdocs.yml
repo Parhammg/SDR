@@ -47,7 +47,8 @@ nav:
       - Pre-Lab Report: Lab2/prelab.md
       - Lab Report: Lab2/rf-lab02-report.md
   - 📻 Lab 3 - FM Radio & RDS:
-      - Pre-Lab Report: Lab3/PreLab3.md
+      - Pre-Lab (Session 1): Lab3/PreLab3.md
+      - Pre-Lab (Session 2 - Stereo & RDS): Lab3/PreLab3_Session2.md
   - 📖 Logbook: log.md
 
 markdown_extensions:

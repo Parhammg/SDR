@@ -43,12 +43,13 @@ Welcome to the official documentation portal and report repository for **Team-01
 
     ---
 
-    Coherent/non-coherent FM demodulation, Bessel carrier nulls, rate chains, and RDS decoding.
+    Coherent/non-coherent FM demodulation, Bessel carrier nulls, stereo MPX, and RDS decoding.
 
-    <span class="status-pending">Pre-Lab Published</span>
+    <span class="status-pending">Pre-Labs (Part 1 & 2) Published</span>
 
-    [:octicons-arrow-right-24: Read Pre-Lab](Lab3/PreLab3.md) · [:material-file-pdf-box: PDF](Lab3/PreLAB3.pdf)
-
+    [:octicons-arrow-right-24: Pre-Lab Part 1](Lab3/PreLab3.md) · [:material-file-pdf-box: PDF](Lab3/PreLAB3.pdf)<br>
+    [:octicons-arrow-right-24: Pre-Lab Part 2](Lab3/PreLab3_Session2.md) · [:material-file-pdf-box: PDF](Lab3/PreLab3_Session2.pdf)
+    
 </div>
 
 ## :material-chip: Interactive System Architecture
