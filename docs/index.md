@@ -68,7 +68,7 @@ hide:
 <div>
 <div class="sdr-card-head">
 <span class="sdr-freq-pill">88–108 MHz · MPX</span>
-<span class="status-pending">Part 1 &amp; 2 Ready</span>
+<span class="status-live">Reports Ready</span>
 </div>
 <h3>Lab 03 · FM Radio, Stereo MPX &amp; RDS</h3>
 <p>Coherent PLL vs. quadrature discriminator demodulation, Bessel carrier nulls, 19 kHz pilot recovery, 38 kHz stereo separation, and 57 kHz RDS decoding.</p>
@@ -79,8 +79,9 @@ hide:
 </div>
 </div>
 <div class="sdr-card-actions">
-<a class="md-button" href="Lab3/PreLAB3.pdf" target="_blank">Part 1 Pre-Lab (PDF)</a>
-<a class="md-button md-button--primary" href="Lab3/PreLab3_Session2.pdf" target="_blank">Part 2 Pre-Lab (PDF)</a>
+<a class="md-button" href="Lab3/PreLAB3.pdf" target="_blank">Part 1 Pre-Lab</a>
+<a class="md-button" href="Lab3/PreLab3_Session2.pdf" target="_blank">Part 2 Pre-Lab</a>
+<a class="md-button md-button--primary" href="Lab3/Lab3_Part2_Report.pdf" target="_blank">Part 2 Report (PDF)</a>
 </div>
 </div>
 </div>
