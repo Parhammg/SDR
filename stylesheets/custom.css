@@ -1,55 +1,348 @@
-/* Pulsing Live Indicator for Lab Status */
-.status-live {
-    display: inline-flex;
-    align-items: center;
-    font-weight: bold;
-    color: #00e676; /* Neon Green */
+/* =========================================================
+   SDR LAB PORTAL — RF INSTRUMENT THEME
+   ========================================================= */
+
+:root {
+  --sdr-cyan: #00e5ff;
+  --sdr-green: #00e676;
+  --sdr-amber: #ffab00;
+  --sdr-panel: #0b1118;
+  --sdr-panel-border: rgba(0, 229, 255, 0.22);
+  --sdr-grid: rgba(0, 229, 255, 0.06);
 }
+
+/* Subtle RF grid texture on dark mode */
+[data-md-color-scheme="slate"] .md-main {
+  background-image:
+    linear-gradient(var(--sdr-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sdr-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ---------- HERO SPECTRUM CONSOLE ---------- */
+.sdr-hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at top right, #0f2537 0%, #070c12 65%);
+  border: 1px solid var(--sdr-panel-border);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(0, 229, 255, 0.06);
+  padding: 2rem 2rem 1.5rem;
+  margin-bottom: 1.75rem;
+  color: #e6f1ff;
+}
+
+.sdr-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: "Fira Code", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.sdr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0, 230, 118, 0.12);
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  color: var(--sdr-green);
+  font-weight: 600;
+}
+
+.sdr-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sdr-green);
+  box-shadow: 0 0 8px var(--sdr-green);
+  animation: pulse-green 1.6s infinite;
+}
+
+.sdr-ip-tag {
+  color: var(--sdr-cyan);
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.sdr-hero h1 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 2.15rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em;
+}
+
+.sdr-hero-sub {
+  margin: 0 0 1.25rem 0;
+  color: #9fb3c8;
+  max-width: 720px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+/* Interactive Spectrum Analyzer Box */
+.sdr-scope-wrap {
+  background: #04080d;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem 0.65rem;
+}
+
+.sdr-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  font-family: "Fira Code", monospace;
+  font-size: 0.74rem;
+  color: #7ea0b7;
+}
+
+.sdr-mode-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sdr-mode-btn {
+  cursor: pointer;
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: rgba(0, 229, 255, 0.06);
+  color: #a9d6e5;
+  transition: all 0.2s ease;
+}
+
+.sdr-mode-btn:hover {
+  background: rgba(0, 229, 255, 0.16);
+  color: #ffffff;
+}
+
+.sdr-mode-btn.active {
+  background: var(--sdr-cyan);
+  color: #041019;
+  border-color: var(--sdr-cyan);
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+#sdr-spectrum-canvas {
+  width: 100%;
+  height: 165px;
+  display: block;
+  border-radius: 6px;
+}
+
+/* ---------- TELEMETRY STRIP ---------- */
+.sdr-telemetry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 2.2rem 0;
+}
+
+.sdr-stat {
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--sdr-panel-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.sdr-stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--sdr-cyan);
+}
+
+.sdr-stat-label {
+  font-family: "Fira Code", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin-bottom: 0.25rem;
+}
+
+.sdr-stat-val {
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--md-accent-fg-color);
+}
+
+/* ---------- LAB PDF VAULT CARDS ---------- */
+.sdr-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin: 1rem 0 2.2rem 0;
+}
+
+.sdr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--sdr-panel-border);
+  border-top: 3px solid var(--sdr-cyan);
+  border-radius: 14px;
+  padding: 1.35rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sdr-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sdr-cyan);
+  box-shadow: 0 12px 28px rgba(0, 229, 255, 0.14);
+}
+
+.sdr-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+}
+
+.sdr-freq-pill {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--sdr-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  font-weight: 600;
+}
+
+[data-md-color-scheme="default"] .sdr-freq-pill {
+  color: #006978;
+  background: rgba(0, 151, 167, 0.1);
+}
+
+.sdr-card h3 {
+  margin: 0.2rem 0 0.55rem 0 !important;
+  font-size: 1.15rem !important;
+}
+
+.sdr-card p {
+  font-size: 0.88rem;
+  opacity: 0.85;
+  margin: 0 0 1rem 0;
+  line-height: 1.55;
+}
+
+.sdr-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.sdr-tag {
+  font-family: "Fira Code", monospace;
+  font-size: 0.68rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.sdr-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.sdr-card-actions .md-button {
+  font-size: 0.78rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+}
+
+/* ---------- STATUS INDICATORS ---------- */
+.status-live {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--sdr-green);
+}
+
 .status-live::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: #00e676;
-    margin-right: 8px;
-    box-shadow: 0 0 8px #00e676;
-    animation: pulse-green 1.5s infinite;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--sdr-green);
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--sdr-green);
+  animation: pulse-green 1.6s infinite;
 }
 
 .status-pending {
-    display: inline-flex;
-    align-items: center;
-    font-weight: bold;
-    color: #ff9100; /* Neon Orange */
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--sdr-amber);
 }
+
 .status-pending::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: #ff9100;
-    margin-right: 8px;
-    box-shadow: 0 0 8px #ff9100;
-    animation: pulse-orange 1.5s infinite;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--sdr-amber);
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--sdr-amber);
+  animation: pulse-orange 1.6s infinite;
 }
 
 @keyframes pulse-green {
-    0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(0, 230, 118, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
 }
 
 @keyframes pulse-orange {
-    0% { box-shadow: 0 0 0 0 rgba(255, 145, 0, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(255, 145, 0, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 145, 0, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(255, 171, 0, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 171, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 171, 0, 0); }
 }
 
-/* Hover effect for grid cards */
-.md-typeset .grid.cards > :is(ul,ol) > li:hover {
-    transform: translateY(-5px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 8px 16px rgba(0, 255, 255, 0.15); /* Cyan glow */
+/* ---------- TEAM BANNER ---------- */
+.sdr-team-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--sdr-panel-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  margin-top: 1rem;
+}
+
+.sdr-team-item strong {
+  display: block;
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-accent-fg-color);
+  margin-bottom: 0.25rem;
 }
