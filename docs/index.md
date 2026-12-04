@@ -3,21 +3,11 @@
 Welcome to the official documentation portal and report repository for **Team-01** in the Software Defined Radio Laboratory course at the Department of Electrical Engineering.
 
 !!! info "Lab Portal Overview"
-    This portal hosts all laboratory documentation, including pre-lab preparation, real-time measurement logs, raw `.cf32` data analysis, downloadable PDF reports, and post-session analyses for **ADALM-Pluto SDR** experiments.
+    This portal serves as a **PDF-only download hub** for **ADALM-Pluto SDR** experiments. All standalone Markdown report and logbook pages have been removed so anyone can directly view or download the PDF files for each part.
 
-## :material-folder-open: Interactive Lab Directory
+## :material-folder-open: Lab PDF Downloads
 
 <div class="grid cards" markdown>
-
--   :material-tune:{ .lg .middle } **Lab 00: System Setup & Calibration**
-
-    ---
-
-    Environment calibration, network setup, and initial ADALM-Pluto connectivity.
-
-    <span class="status-live">Completed & Published</span>
-
-    [:octicons-arrow-right-24: View Logbook](log.md)
 
 -   :material-waveform:{ .lg .middle } **Lab 01: RF Spectrum Monitoring**
 
@@ -25,9 +15,9 @@ Welcome to the official documentation portal and report repository for **Team-01
 
     Wideband spectrum scanning, loopback I/Q analysis, and cellular band identification.
 
-    <span class="status-live">Published & Recorded</span>
+    <span class="status-live">PDF Available</span>
 
-    [:octicons-arrow-right-24: Read Full Report](Lab1/lab01.md)
+    [:material-file-pdf-box: Download Lab 01 Report (PDF)](Lab1/lab01_report.pdf){ .md-button .md-button--primary }
 
 -   :material-chart-bell-curve-cumulative:{ .lg .middle } **Lab 02: Noise Figure & Nonlinearity**
 
@@ -35,9 +25,9 @@ Welcome to the official documentation portal and report repository for **Team-01
 
     Y-Factor noise figure, $P_{1\text{dB}}$ compression, $\text{IIP}_3$ two-tone testing, and antenna sweep.
 
-    <span class="status-live">Completed & Published</span>
+    <span class="status-live">PDFs Available</span>
 
-    [:octicons-arrow-right-24: Pre-Lab](Lab2/prelab.md) · [:octicons-arrow-right-24: Full Report](Lab2/rf-lab02-report.md) · [:material-file-pdf-box: PDF](Lab2/lab02_report.pdf)
+    [:material-file-pdf-box: Pre-Lab (PDF)](Lab2/lab02_prelab.pdf){ .md-button } · [:material-file-pdf-box: Report (PDF)](Lab2/lab02_report.pdf){ .md-button .md-button--primary }
 
 -   :material-radio-fm:{ .lg .middle } **Lab 03: FM Radio, Stereo MPX & RDS**
 
@@ -45,11 +35,11 @@ Welcome to the official documentation portal and report repository for **Team-01
 
     Coherent/non-coherent FM demodulation, Bessel carrier nulls, stereo MPX, and RDS decoding.
 
-    <span class="status-pending">Pre-Labs (Part 1 & 2) Published</span>
+    <span class="status-pending">Part 1 & 2 PDFs Available</span>
 
-    [:octicons-arrow-right-24: Pre-Lab Part 1](Lab3/PreLab3.md) · [:material-file-pdf-box: PDF](Lab3/PreLAB3.pdf)<br>
-    [:octicons-arrow-right-24: Pre-Lab Part 2](Lab3/PreLab3_Session2.md) · [:material-file-pdf-box: PDF](Lab3/PreLab3_Session2.pdf)
-    
+    [:material-file-pdf-box: Part 1 Pre-Lab (PDF)](Lab3/PreLAB3.pdf){ .md-button }<br>
+    [:material-file-pdf-box: Part 2 Pre-Lab (PDF)](Lab3/PreLab3_Session2.pdf){ .md-button .md-button--primary }
+
 </div>
 
 ## :material-chip: Interactive System Architecture
@@ -72,29 +62,3 @@ graph LR
 
     classDef hardware fill:#1e1e1e,stroke:#00e676,stroke-width:2px,color:#fff;
     class SDR hardware;
-```
-
-## :material-memory: Hardware & Software Specifications
-
-=== ":material-antenna: ADALM-Pluto Transceiver"
-
-    * **RF Transceiver Chip:** Analog Devices AD9363
-    * **SoC Architecture:** Xilinx Zynq-7010 (FPGA + Dual ARM Cortex-A9)
-    * **Frequency Coverage:** $325\text{ MHz}$ to $3.8\text{ GHz}$ (default RF tuning range)
-    * **Reference Oscillator Accuracy:** $\pm 25\text{ ppm}$ TCXO
-    * **Network Configuration:** Static IP `192.168.1.10` via LAN/USB
-
-=== ":material-laptop: Software Infrastructure"
-
-    * **Flowgraph Environment:** GNU Radio Companion 3.10+
-    * **Offline Post-Processing:** Python 3 (`NumPy`, `SciPy`, `Matplotlib`)
-    * **Hardware Interface Drivers:** `libiio` & `pyadi-iio`
-    * **Documentation Engine:** MkDocs Material with MathJax rendering
-    * **Source Control & Hosting:** Git & GitHub Pages
-
-## :material-account-group: Course & Team Identity
-
-* **Team Identifier:** Team-01 — Seyedparham Moghaddasi & Amirali Rajaee
-* **Instructor:** Dr. Seyed Mohammad Karbasi
-* **Teaching Assistants:** Ali Aghaei, Fatemeh Pourhassan, Ali Majlesi
-* **Department:** Electrical Engineering
