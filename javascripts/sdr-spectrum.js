@@ -32,6 +32,16 @@
         { pos: 0.86, amp: 0.42, width: 0.022, tag: "57 kHz RDS" }
       ],
       color: "#ffab00"
+    },
+    rrc: {
+      label: "BASEBAND RRC/RC | Rs: 100 kBaud | α: 0.35 | BRF: 135 kHz",
+      isRRC: true,
+      peaks: [
+        { pos: 0.27, amp: 0.16, width: 0.01, tag: "-67.5 kHz" },
+        { pos: 0.50, amp: 0.82, width: 0.01, tag: "Flat Passband (±32.5 kHz)" },
+        { pos: 0.73, amp: 0.16, width: 0.01, tag: "+67.5 kHz" }
+      ],
+      color: "#c77dff"
     }
   };
 
@@ -106,7 +116,6 @@
         const u = i / bins;
         const x = u * w;
 
-        // Thermal noise floor jitter
         const noise =
           (Math.sin(i * 1.9 + t * 5.2) * 0.5 +
             Math.cos(i * 3.7 - t * 7.1) * 0.5 +
@@ -114,12 +123,27 @@
           5.5;
 
         let signal = 0;
-        for (const p of cfg.peaks) {
-          const dist = (u - p.pos) / p.width;
-          const burst =
-            p.tag.includes("Burst") ? 0.55 + 0.45 * Math.sin(t * 4.5) : 1.0;
-          const shimmer = 0.96 + 0.04 * Math.sin(t * 3 + p.pos * 20);
-          signal += p.amp * burst * shimmer * Math.exp(-0.5 * dist * dist);
+        if (cfg.isRRC) {
+          // Raised-cosine shaped passband centered at u = 0.50
+          const d = Math.abs(u - 0.50);
+          const fFlat = 0.11;
+          const fStop = 0.23;
+          if (d <= fFlat) {
+            signal = 0.80 + 0.02 * Math.sin(t * 3 + i * 0.4);
+          } else if (d < fStop) {
+            const r = (d - fFlat) / (fStop - fFlat);
+            signal = 0.80 * 0.5 * (1 + Math.cos(Math.PI * r));
+          } else {
+            signal = 0.02 * Math.abs(Math.sin((d - fStop) * 55));
+          }
+        } else {
+          for (const p of cfg.peaks) {
+            const dist = (u - p.pos) / p.width;
+            const burst =
+              p.tag.includes("Burst") ? 0.55 + 0.45 * Math.sin(t * 4.5) : 1.0;
+            const shimmer = 0.96 + 0.04 * Math.sin(t * 3 + p.pos * 20);
+            signal += p.amp * burst * shimmer * Math.exp(-0.5 * dist * dist);
+          }
         }
 
         const y = Math.max(14, baseFloor - signal * (h * 0.72) + noise);
@@ -127,7 +151,6 @@
         else ctx.lineTo(x, y);
       }
 
-      // Area glow fill
       ctx.strokeStyle = cfg.color;
       ctx.lineWidth = 2;
       ctx.shadowColor = cfg.color;
