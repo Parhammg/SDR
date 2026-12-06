@@ -438,7 +438,7 @@
 <span class="sdr-ip-tag">RF MEASUREMENT ARCHIVE // PDF VAULT</span>
 </div>
 <h1>Software Defined Radio Laboratory</h1>
-<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, and FM stereo/RDS decoding.</p>
+<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, FM stereo/RDS decoding, and RRC pulse shaping.</p>
 <div class="sdr-scope-wrap">
 <div class="sdr-scope-bar">
 <span id="sdr-scope-readout">CENTER: 952.5 MHz | SPAN: 20 MHz | RBW: 10 kHz | GSM-900 DL</span>
@@ -446,6 +446,7 @@
 <button type="button" class="sdr-mode-btn active" data-mode="gsm">Lab 01 · GSM-900</button>
 <button type="button" class="sdr-mode-btn" data-mode="imd">Lab 02 · IMD3</button>
 <button type="button" class="sdr-mode-btn" data-mode="mpx">Lab 03 · FM MPX</button>
+<button type="button" class="sdr-mode-btn" data-mode="rrc">Lab 04 · RRC Pulse</button>
 </div>
 </div>
 <canvas id="sdr-spectrum-canvas"></canvas>
@@ -495,20 +496,41 @@
 <div>
 <div class="sdr-card-head">
 <span class="sdr-freq-pill">88–108 MHz · MPX</span>
-<span class="status-live">Reports Ready</span>
+<span class="status-live">All PDFs Ready</span>
 </div>
 <h3>Lab 03 · FM Radio, Stereo MPX &amp; RDS</h3>
-<p>Coherent PLL vs. quadrature discriminator demodulation, Bessel carrier nulls, 19 kHz pilot recovery, 38 kHz stereo separation, and 57 kHz RDS decoding.</p>
+<p>Coherent PLL vs. quadrature discriminator demodulation, Bessel carrier nulls (2405 &amp; 5520 Hz), 19 kHz pilot recovery, 38 kHz stereo separation, and 57 kHz RDS decoding.</p>
 <div class="sdr-card-tags">
 <span class="sdr-tag">Bessel Nulls</span>
+<span class="sdr-tag">PLL Threshold</span>
 <span class="sdr-tag">19/38 kHz MPX</span>
 <span class="sdr-tag">gr-rds</span>
 </div>
 </div>
 <div class="sdr-card-actions">
 <a class="md-button" href="Lab3/PreLAB3.pdf" target="_blank">Part 1 Pre-Lab</a>
+<a class="md-button md-button--primary" href="Lab3/SDR_Lab3_Part1.pdf" target="_blank">Part 1 Report</a>
 <a class="md-button" href="Lab3/PreLab3_Session2.pdf" target="_blank">Part 2 Pre-Lab</a>
-<a class="md-button md-button--primary" href="Lab3/Lab3_Part2_Report.pdf" target="_blank">Part 2 Report (PDF)</a>
+<a class="md-button md-button--primary" href="Lab3/Lab3_Part2_Report.pdf" target="_blank">Part 2 Report</a>
+</div>
+</div>
+<div class="sdr-card">
+<div>
+<div class="sdr-card-head">
+<span class="sdr-freq-pill">100 kBaud · α=0.35</span>
+<span class="status-pending">Pre-Lab Ready</span>
+</div>
+<h3>Lab 04 · Pulse Shaping &amp; Matched Filtering</h3>
+<p>Nyquist zero-ISI criterion, Root Raised Cosine (RRC) TX/RX partitioning, optimal matched filtering, occupied bandwidth (135 kHz), and eye-diagram opening across α and filter span.</p>
+<div class="sdr-card-tags">
+<span class="sdr-tag">RRC / RC</span>
+<span class="sdr-tag">Zero-ISI</span>
+<span class="sdr-tag">Matched Filter</span>
+<span class="sdr-tag">Eye Diagram</span>
+</div>
+</div>
+<div class="sdr-card-actions">
+<a class="md-button md-button--primary" href="Lab4/lab04_prelab.pdf" target="_blank">Download Pre-Lab (PDF)</a>
 </div>
 </div>
 </div>
