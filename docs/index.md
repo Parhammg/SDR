@@ -1,7 +1,7 @@
 ---
 hide:
-  - navigation
-  - toc
+- navigation
+- toc
 ---
 
 <div class="sdr-hero">
@@ -91,7 +91,7 @@ hide:
 <div>
 <div class="sdr-card-head">
 <span class="sdr-freq-pill">100 kBaud · α=0.35</span>
-<span class="status-pending">Pre-Lab Ready</span>
+<span class="status-live">PDFs Ready</span>
 </div>
 <h3>Lab 04 · Pulse Shaping &amp; Matched Filtering</h3>
 <p>Nyquist zero-ISI criterion, Root Raised Cosine (RRC) TX/RX partitioning, optimal matched filtering, occupied bandwidth (135 kHz), and eye-diagram opening across α and filter span.</p>
@@ -103,7 +103,8 @@ hide:
 </div>
 </div>
 <div class="sdr-card-actions">
-<a class="md-button md-button--primary" href="Lab4/lab04_prelab.pdf" target="_blank">Download Pre-Lab (PDF)</a>
+<a class="md-button" href="Lab4/lab04_prelab.pdf" target="_blank">Pre-Lab (PDF)</a>
+<a class="md-button md-button--primary" href="Lab4/lab04_report.pdf" target="_blank">Download Report (PDF)</a>
 </div>
 </div>
 </div>
