@@ -42,6 +42,15 @@
         { pos: 0.73, amp: 0.16, width: 0.01, tag: "+67.5 kHz" }
       ],
       color: "#c77dff"
+    },
+    qpsk: {
+      label: "LINK LAB 05 | ASK / BPSK / QPSK | α: 0.35 | TX ATTEN: 70 dB | PRBS-15",
+      isQPSK: true,
+      peaks: [
+        { pos: 0.25, amp: 0.65, width: 0.01, tag: "(-1,+1)" },
+        { pos: 0.75, amp: 0.65, width: 0.01, tag: "(+1,+1)" }
+      ],
+      color: "#ff4081"
     }
   };
 
@@ -107,6 +116,57 @@
         ctx.stroke();
       }
 
+      if (cfg.isQPSK) {
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const radius = Math.min(w, h) * 0.30;
+
+        ctx.strokeStyle = "rgba(255, 64, 129, 0.25)";
+        ctx.beginPath();
+        ctx.moveTo(cx - radius * 1.35, cy);
+        ctx.lineTo(cx + radius * 1.35, cy);
+        ctx.moveTo(cx, cy - radius * 1.35);
+        ctx.lineTo(cx, cy + radius * 1.35);
+        ctx.stroke();
+
+        const pts = [
+          [-1, -1, "(-1,-1)"],
+          [1, -1, "(+1,-1)"],
+          [-1, 1, "(-1,+1)"],
+          [1, 1, "(+1,+1)"]
+        ];
+
+        pts.forEach(([sx, sy, lbl], idx) => {
+          const px = cx + sx * radius * 0.72;
+          const py = cy + sy * radius * 0.72;
+
+          for (let k = 0; k < 22; k++) {
+            const angle = k * 2.39996 + t * 1.4 + idx;
+            const spread = (0.04 + 0.08 * ((k % 7) / 7)) * radius;
+            const jx = px + Math.cos(angle) * spread;
+            const jy = py + Math.sin(angle) * spread;
+            ctx.fillStyle = "rgba(255, 64, 129, 0.55)";
+            ctx.beginPath();
+            ctx.arc(jx, jy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = "11px 'Fira Code', monospace";
+          ctx.fillStyle = "#ffd1e3";
+          ctx.textAlign = "center";
+          ctx.fillText(lbl, px, py - 10);
+        });
+
+        t += 0.03;
+        animId = requestAnimationFrame(draw);
+        return;
+      }
+
       // Compute FFT trace
       const bins = 220;
       const baseFloor = h * 0.84;
@@ -124,7 +184,6 @@
 
         let signal = 0;
         if (cfg.isRRC) {
-          // Raised-cosine shaped passband centered at u = 0.50
           const d = Math.abs(u - 0.50);
           const fFlat = 0.11;
           const fStop = 0.23;
