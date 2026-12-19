@@ -10,7 +10,7 @@ hide:
 <span class="sdr-ip-tag">RF MEASUREMENT ARCHIVE // PDF VAULT</span>
 </div>
 <h1>Software Defined Radio Laboratory</h1>
-<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, FM stereo/RDS decoding, and RRC pulse shaping.</p>
+<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, FM stereo/RDS decoding, RRC pulse shaping, and ASK/BPSK/QPSK links.</p>
 <div class="sdr-scope-wrap">
 <div class="sdr-scope-bar">
 <span id="sdr-scope-readout">CENTER: 952.5 MHz | SPAN: 20 MHz | RBW: 10 kHz | GSM-900 DL</span>
@@ -19,6 +19,7 @@ hide:
 <button type="button" class="sdr-mode-btn" data-mode="imd">Lab 02 · IMD3</button>
 <button type="button" class="sdr-mode-btn" data-mode="mpx">Lab 03 · FM MPX</button>
 <button type="button" class="sdr-mode-btn" data-mode="rrc">Lab 04 · RRC Pulse</button>
+<button type="button" class="sdr-mode-btn" data-mode="qpsk">Lab 05 · QPSK Const.</button>
 </div>
 </div>
 <canvas id="sdr-spectrum-canvas"></canvas>
@@ -107,9 +108,28 @@ hide:
 <a class="md-button md-button--primary" href="Lab4/lab04_report.pdf" target="_blank">Download Report (PDF)</a>
 </div>
 </div>
+<div class="sdr-card">
+<div>
+<div class="sdr-card-head">
+<span class="sdr-freq-pill">ASK · BPSK · QPSK</span>
+<span class="status-pending">Pre-Lab Ready</span>
+</div>
+<h3>Lab 05 · ASK, BPSK &amp; QPSK Links</h3>
+<p>Digital modulation BER curves, coherent vs. envelope detection, 3 dB BPSK/ASK spacing advantage, differential encoding against phase ambiguity, PRBS-15 error testing, and <code>ab05_sim_const.grc</code>.</p>
+<div class="sdr-card-tags">
+<span class="sdr-tag">BPSK / QPSK</span>
+<span class="sdr-tag">Eb/N0 BER</span>
+<span class="sdr-tag">Diff. Coding</span>
+<span class="sdr-tag">PRBS-15</span>
+</div>
+</div>
+<div class="sdr-card-actions">
+<a class="md-button md-button--primary" href="Lab5/lab05_prelab.pdf" target="_blank">Download Pre-Lab (PDF)</a>
+</div>
+</div>
 </div>
 
-## :material-account-group: Course & Team Identity
+## :material-account-group: Course &amp; Team Identity
 
 <div class="sdr-team-card">
 <div class="sdr-team-item">
