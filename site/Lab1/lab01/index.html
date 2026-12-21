@@ -481,7 +481,7 @@
 <h1 id="rf-spectrum-monitoring">RF Spectrum Monitoring</h1>
 <p class="byline">SeyedParham Moghaddasi and Amirali Rajai · Team 01<br>Archived acquisitions on 1 and 8 November 2026</p>
 
-<p><a class="md-button report-download" download="SDR_Lab1_report.pdf" href="../SDR_Lab1_report.pdf">Download the lab report (PDF)</a></p>
+<p><a class="md-button report-download" download="SDR_Lab1_report.pdf" href="SDR_Lab1_report.pdf">Download the lab report (PDF)</a></p>
 <p>The ADALM-Pluto recorded a 433.935 MHz key-fob signal, GSM900 downlink carriers and bursty GSM900 uplink activity. The key-fob recording contains 102 complete packets with a median duration of 26.8 ms and a median repetition interval of 34.7 ms. GSM frequency-correction bursts place the receiver's indicated frequency about 2.86 ppm high. The loopback screenshots show that changing the RX LO leaves the principal RF label near 434.250 MHz.</p>
 <h2 id="1-setup-and-spectrum-monitoring">1. Setup and spectrum monitoring</h2>
 <p>The AD9363 is a direct-conversion transceiver. RX1 feeds an LNA, quadrature mixers, analog low-pass filters, 12-bit I/Q ADCs and digital decimation. The Zynq transfers the complex samples to GNU Radio over IIO. The bench configuration uses USB for power and LAN for samples (<code>ip:192.168.1.10</code>, laptop <code>192.168.1.20</code>). In receive mode the antenna is on RX1. The loopback uses a cable from TX1 to RX1. <a href="../lab_01_spectrum_final_v2.pdf">Lab manual, pp. 1–7</a> · <a href="https://developer.analog.com/docs/system-level/solutions/platforms/pluto/index.html">Analog Devices Pluto documentation</a></p>
