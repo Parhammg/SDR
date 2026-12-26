@@ -51,6 +51,17 @@
         { pos: 0.75, amp: 0.65, width: 0.01, tag: "(+1,+1)" }
       ],
       color: "#ff4081"
+    },
+    pwm: {
+      label: "LAB 06 PCM/PWM | Fc: 30 kHz | Fsim: 6 MHz (200 sps) | G.711 μ=255",
+      peaks: [
+        { pos: 0.12, amp: 0.62, width: 0.014, tag: "Msg 1 kHz" },
+        { pos: 0.44, amp: 0.36, width: 0.012, tag: "Fc-fm" },
+        { pos: 0.54, amp: 0.84, width: 0.014, tag: "Fc (30 kHz)" },
+        { pos: 0.64, amp: 0.36, width: 0.012, tag: "Fc+fm" },
+        { pos: 0.84, amp: 0.24, width: 0.016, tag: "2Fc Sidebands" }
+      ],
+      color: "#38bdf8"
     }
   };
 

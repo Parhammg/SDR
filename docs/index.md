@@ -10,7 +10,7 @@ hide:
 <span class="sdr-ip-tag">RF MEASUREMENT ARCHIVE // PDF VAULT</span>
 </div>
 <h1>Software Defined Radio Laboratory</h1>
-<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, FM stereo/RDS decoding, RRC pulse shaping, and ASK/BPSK/QPSK links.</p>
+<p class="sdr-hero-sub">Official documentation portal and downloadable PDF report vault for <strong>Team-01</strong> at the Department of Electrical Engineering—covering wideband spectrum monitoring, receiver noise figure &amp; nonlinearity, FM stereo/RDS decoding, RRC pulse shaping, ASK/BPSK/QPSK links, and PCM/PWM baseband coding.</p>
 <div class="sdr-scope-wrap">
 <div class="sdr-scope-bar">
 <span id="sdr-scope-readout">CENTER: 952.5 MHz | SPAN: 20 MHz | RBW: 10 kHz | GSM-900 DL</span>
@@ -20,6 +20,7 @@ hide:
 <button type="button" class="sdr-mode-btn" data-mode="mpx">Lab 03 · FM MPX</button>
 <button type="button" class="sdr-mode-btn" data-mode="rrc">Lab 04 · RRC Pulse</button>
 <button type="button" class="sdr-mode-btn" data-mode="qpsk">Lab 05 · QPSK Const.</button>
+<button type="button" class="sdr-mode-btn" data-mode="pwm">Lab 06 · PWM Spec.</button>
 </div>
 </div>
 <canvas id="sdr-spectrum-canvas"></canvas>
@@ -126,6 +127,25 @@ hide:
 <div class="sdr-card-actions">
 <a class="md-button" href="Lab5/lab05_prelab.pdf" target="_blank">Pre-Lab (PDF)</a>
 <a class="md-button md-button--primary" href="Lab5/lab05_report.pdf" target="_blank">Download Report (PDF)</a>
+</div>
+</div>
+<div class="sdr-card">
+<div>
+<div class="sdr-card-head">
+<span class="sdr-freq-pill">PCM · DPCM · PWM</span>
+<span class="status-pending">Pre-Lab Ready</span>
+</div>
+<h3>Lab 06 · PCM, Companding &amp; PWM</h3>
+<p>Uniform PCM SQNR &amp; bit-rate trade-offs, G.711 μ-law/A-law companding, DPCM feedback prediction, natural PWM Bessel sidebands, and <code>f_sim / f_c</code> timing resolution.</p>
+<div class="sdr-card-tags">
+<span class="sdr-tag">Linear PCM</span>
+<span class="sdr-tag">μ-law G.711</span>
+<span class="sdr-tag">DPCM</span>
+<span class="sdr-tag">PWM Spectrum</span>
+</div>
+</div>
+<div class="sdr-card-actions">
+<a class="md-button md-button--primary" href="Lab6/lab06_prelab.pdf" target="_blank">Download Pre-Lab (PDF)</a>
 </div>
 </div>
 </div>
