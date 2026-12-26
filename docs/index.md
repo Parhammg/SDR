@@ -112,7 +112,7 @@ hide:
 <div>
 <div class="sdr-card-head">
 <span class="sdr-freq-pill">ASK · BPSK · QPSK</span>
-<span class="status-pending">Pre-Lab Ready</span>
+<span class="status-live">PDFs Ready</span>
 </div>
 <h3>Lab 05 · ASK, BPSK &amp; QPSK Links</h3>
 <p>Digital modulation BER curves, coherent vs. envelope detection, 3 dB BPSK/ASK spacing advantage, differential encoding against phase ambiguity, PRBS-15 error testing, and <code>ab05_sim_const.grc</code>.</p>
@@ -124,7 +124,8 @@ hide:
 </div>
 </div>
 <div class="sdr-card-actions">
-<a class="md-button md-button--primary" href="Lab5/lab05_prelab.pdf" target="_blank">Download Pre-Lab (PDF)</a>
+<a class="md-button" href="Lab5/lab05_prelab.pdf" target="_blank">Pre-Lab (PDF)</a>
+<a class="md-button md-button--primary" href="Lab5/lab05_report.pdf" target="_blank">Download Report (PDF)</a>
 </div>
 </div>
 </div>
